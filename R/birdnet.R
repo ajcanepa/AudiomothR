@@ -21,29 +21,97 @@ non_species <- c("Dog", "Engine", "Environmental", "Fireworks", "Gun", "Human no
 doubt_threshold <- 0.1
 
 # --- birdnetR backend (replaced by mock functions in the tests) -------------
+#
+# Two interfaces of birdnetR are supported:
+# - birdnetR 0.x (0.3.2): birdnet_model_tflite(), predict_species_from_audio_file()...,
+#   with the Python package 'birdnet' 0.1.7 and TensorFlow;
+# - birdnetR 1.x: birdnet_load() and birdnet_predict(), with 'birdnet' >= 1.5,
+#   ONNX Runtime and LiteRT (no TensorFlow). The model V2.4 gives the same
+#   confidences as with 0.x.
+# The interface is detected by its functions, not by the version number (the
+# development versions of 1.0 are numbered 0.3.3.9000). The functions of
+# birdnetR are reached with getExportedValue() because only one of the two
+# sets exists in the installed version.
+
+#' TRUE with the interface of birdnetR 1.x (birdnet_load(), birdnet_predict())
+#' @noRd
+birdnetr_v1 <- function() {
+  "birdnet_load" %in% getNamespaceExports(asNamespace("birdnetR"))
+}
+
+#' A function of birdnetR, by name
+#' @noRd
+bnr <- function(name) getExportedValue("birdnetR", name)
+
+#' Version of the model as birdnetR 1.x writes it ("v2.4" -> "2.4")
+#' @noRd
+bn_version_number <- function(version) sub("^[vV]", "", version)
 
 bn_load_model <- function(version, language, threads) {
-  birdnetR::birdnet_model_tflite(version = version, language = language,
-                                 tflite_num_threads = as.integer(threads))
+  if (birdnetr_v1()) {
+    model <- bnr("birdnet_load")(type = "acoustic", version = bn_version_number(version),
+                                 backend = "tf", language = language)
+    # birdnetR 1.x sets the parallelism in each prediction (n_workers), which
+    # cannot exceed the number of cores
+    attr(model, "AudiomothR_workers") <- as.integer(max(1L, min(threads, parallel_cores())))
+    model
+  } else {
+    bnr("birdnet_model_tflite")(version = version, language = language,
+                                tflite_num_threads = as.integer(threads))
+  }
 }
 
 bn_load_meta <- function(version, language) {
-  birdnetR::birdnet_model_meta(version = version, language = language)
+  if (birdnetr_v1()) {
+    bnr("birdnet_load")(type = "geo", version = bn_version_number(version), language = language)
+  } else {
+    bnr("birdnet_model_meta")(version = version, language = language)
+  }
 }
 
+#' Probability of occurrence of the species at a place and week: data frame
+#' with `label` ("<scientific name>_<common name>") and `confidence`
+#' @noRd
 bn_location_scores <- function(meta, lat, lon, week, min_confidence) {
-  birdnetR::predict_species_at_location_and_time(meta, lat, lon, week = week,
-                                                 min_confidence = min_confidence)
+  if (birdnetr_v1()) {
+    s <- as.data.frame(bnr("birdnet_predict")(meta, latitude = lat, longitude = lon,
+                                              week = as.integer(week), min_confidence = min_confidence))
+    data.frame(label = as.character(s$species_name), confidence = as.numeric(s$confidence),
+               stringsAsFactors = FALSE)
+  } else {
+    bnr("predict_species_at_location_and_time")(meta, lat, lon, week = week,
+                                                min_confidence = min_confidence)
+  }
 }
 
+#' Detections in one recording: data frame with `start`, `end`,
+#' `scientific_name` and `confidence` (every species above `min_confidence`
+#' in each window, not only the best ones)
+#' @noRd
 bn_predict <- function(model, path, min_confidence, overlap, sensitivity, filter) {
-  birdnetR::predict_species_from_audio_file(
-    model, path, min_confidence = min_confidence, chunk_overlap_s = overlap,
-    sigmoid_sensitivity = sensitivity, filter_species = filter, keep_empty = FALSE)
+  if (birdnetr_v1()) {
+    # top_k = NULL: all the species above min_confidence (birdnetR 1.x keeps
+    # only 5 per window by default), which the indicators of doubt need
+    d <- as.data.frame(bnr("birdnet_predict")(
+      model, files = path, min_confidence = min_confidence, top_k = NULL, overlap = overlap,
+      sigmoid_sensitivity = sensitivity, species_list = filter,
+      n_workers = attr(model, "AudiomothR_workers")))
+    data.frame(start = as.numeric(d$start_time), end = as.numeric(d$end_time),
+               scientific_name = sub("_.*$", "", d$species_name),
+               confidence = as.numeric(d$confidence), stringsAsFactors = FALSE)
+  } else {
+    bnr("predict_species_from_audio_file")(
+      model, path, min_confidence = min_confidence, chunk_overlap_s = overlap,
+      sigmoid_sensitivity = sensitivity, filter_species = filter, keep_empty = FALSE)
+  }
 }
 
 bn_labels <- function(model, language) {
-  lines <- readLines(birdnetR::labels_path(model, language), encoding = "UTF-8", warn = FALSE)
+  lines <- if (birdnetr_v1()) {
+    as.character(bnr("birdnet_list_species")(model))
+  } else {
+    readLines(bnr("labels_path")(model, language), encoding = "UTF-8", warn = FALSE)
+  }
   lines <- lines[nzchar(lines)]
   data.frame(label = lines, scientific_name = sub("_.*$", "", lines),
              common_name = sub("^[^_]*_", "", lines), stringsAsFactors = FALSE)
@@ -145,7 +213,8 @@ convert_recording <- function(src, dest, triggered = FALSE) {
 
 #' Analyses the recordings with BirdNET
 #'
-#' Uses the BirdNET v2.4 model through the birdnetR package.
+#' Uses the BirdNET v2.4 model through the birdnetR package (version 0.3.2
+#' or 1.x; both give the same results).
 #'
 #' **Which species BirdNET looks for.** BirdNET v2.4 knows about 6,500
 #' classes, most of them birds from all over the world. Without a filter it
@@ -206,11 +275,11 @@ convert_recording <- function(src, dest, triggered = FALSE) {
 #'   analysis).
 #' @param language Language of the common names. By default, the language of
 #'   the operating system (see [check_requirements()]); codes such as `"es"`,
-#'   `"en_us"`, `"en_uk"`, `"fr"`, `"de"`, `"pt"`... Polish (`"pl"`) is not
-#'   accepted: its label file in BirdNET v2.4 is wrong.
-#' @param version Version of the BirdNET model (see
-#'   [birdnetR::birdnet_model_tflite()]). It is stored in the column `model`
-#'   and quoted by [export_observation()] in the notes.
+#'   `"en_us"`, `"en_uk"`, `"fr"`, `"de"`, `"pt"`... Polish (`"pl"`) needs
+#'   birdnetR 1.0 or later (with older versions its labels are wrong).
+#' @param version Version of the BirdNET model (`"v2.4"`, the one that the
+#'   taxonomic tables of the package cover). It is stored in the column
+#'   `model` and quoted by [export_observation()] in the notes.
 #' @param location_filter Filter the species by location and week (see
 #'   "Which species BirdNET looks for"). Not applied when `species_list` is
 #'   given.
@@ -231,8 +300,8 @@ convert_recording <- function(src, dest, triggered = FALSE) {
 #' @return `am` with `am$detections` (data frame).
 #' @examples
 #' \dontrun{
-#' # Not run: the first time it installs Python, TensorFlow and the BirdNET
-#' # model (about 3 GB, a few minutes)
+#' # Not run: the first time it installs Python, BirdNET and its model
+#' # (a few minutes)
 #' card <- system.file("extdata", "example", "card", package = "AudiomothR")
 #' am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
 #' am <- analyze_birdnet(am)
@@ -432,12 +501,15 @@ check_language <- function(language) {
   if (!is.character(language) || length(language) != 1 || is.na(language)) {
     abort("{.arg language} must be a language code such as {.val es} or {.val en_us}.")
   }
-  if (language == "pl") {
-    abort("The Polish labels of BirdNET v2.4 are wrong (a repeated species shifts the names of more than 3,000 species).",
-          "i" = "Use another {.arg language}, e.g. {.val en_us}.")
+  # birdnet 0.1.7 (birdnetR 0.x) drops a repeated line of the Polish labels
+  # of BirdNET v2.4 and shifts the names of more than 3,000 species; birdnet
+  # 1.x (birdnetR 1.x) repairs it
+  if (language == "pl" && !birdnetr_v1()) {
+    abort("The Polish labels of BirdNET v2.4 are wrong with birdnetR {utils::packageVersion('birdnetR')} (a repeated species shifts the names of more than 3,000 species).",
+          "i" = "Use another {.arg language}, e.g. {.val en_us}, or update birdnetR to version 1.0 or later.")
   }
   if (language == "en") language <- "en_us"
-  if (!language %in% birdnet_languages) {
+  if (!language %in% c(birdnet_languages, "pl")) {
     abort("Unknown {.arg language}: {.val {language}}.", "i" = "Use one of {.val {birdnet_languages}}.")
   }
   language
@@ -645,7 +717,8 @@ update_paths <- function(d, am) {
 }
 
 #' Runs Python code without the messages that TensorFlow Lite writes directly
-#' to the standard error (file descriptor 2) and the progress bars of Python
+#' to the standard error (file descriptor 2), the progress bars of Python and
+#' the summary that birdnet 1.x prints after each prediction
 #' @noRd
 quiet_python <- function(expr) {
   # Only once Python is running: starting it here, before birdnetR has set up
@@ -658,7 +731,9 @@ quiet_python <- function(expr) {
       "sys.stderr.flush()",
       "os.dup2(_am_null, 2)",
       "_am_stderr = sys.stderr",
-      "sys.stderr = open(os.devnull, 'w')", sep = "\n"))
+      "sys.stderr = open(os.devnull, 'w')",
+      "_am_stdout = sys.stdout",
+      "sys.stdout = open(os.devnull, 'w')", sep = "\n"))
     TRUE
   }, error = function(e) FALSE)
   if (ok) {
@@ -666,6 +741,8 @@ quiet_python <- function(expr) {
       "import os, sys",
       "sys.stderr.close()",
       "sys.stderr = _am_stderr",
+      "sys.stdout.close()",
+      "sys.stdout = _am_stdout",
       "os.dup2(_am_fd, 2)",
       "os.close(_am_fd)",
       "os.close(_am_null)", sep = "\n")), silent = TRUE))

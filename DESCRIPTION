@@ -1,6 +1,6 @@
 Package: AudiomothR
 Title: Acoustic Processing of 'AudioMoth' Recordings with 'BirdNET'
-Version: 0.4.0
+Version: 0.4.1
 Authors@R: c(
     person("Antonio", "Canepa-Oneto", role = c("aut", "cre"),
            email = "ajcanepa@gmail.com",
@@ -9,11 +9,11 @@ Authors@R: c(
            comment = c(ORCID = "0000-0002-6048-1534")),
     person("José Antonio", "Barbero-Aparicio", role = "aut",
            comment = c(ORCID = "0000-0002-3269-0806")),
-    person("Julia", "Guerra Carande", role = "aut",
+    person("Julia Paula", "Guerra Carande", role = "aut",
            comment = c(ORCID = "0000-0002-7398-3402")),
     person("Claudia", "Fernández-Ruiz", role = "aut",
            comment = c(ORCID = "0009-0005-6450-3605")),
-    person("Alicia", "Olivares", role = "aut",
+    person("Alicia", "Olivares Gil", role = "aut",
            comment = c(ORCID = "0000-0002-3378-197X")),
     person("Raúl", "Marticorena-Sánchez", role = "aut",
            comment = c(ORCID = "0000-0002-2633-635X"))
@@ -67,7 +67,8 @@ Suggests:
     testthat (>= 3.0.0)
 VignetteBuilder: knitr
 SystemRequirements: ffmpeg (audio conversion, clips and videos), Python
-    (installed automatically by birdnetR with uv), Quarto (>= 1.4; only for
+    (installed automatically by birdnetR with uv; works with birdnetR 0.3.2
+    and 1.x), Quarto (>= 1.4; only for
     the PDF report; RStudio and Positron already include it)
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)

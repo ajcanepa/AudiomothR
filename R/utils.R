@@ -284,8 +284,9 @@ birdnet_week <- function(date) {
   (month - 1L) * 4L + pmin(4L, (day - 1L) %/% 7L + 1L)
 }
 
-# Languages of the common names of BirdNET v2.4 ("pl" is excluded: its label
-# file repeats a species and shifts the names of more than 3,000 species).
+# Languages of the common names of BirdNET v2.4 ("pl" is left out of the
+# default language: with birdnetR 0.x its label file shifts the names of more
+# than 3,000 species; check_language() accepts it with birdnetR 1.x).
 birdnet_languages <- c("af", "ar", "cs", "da", "de", "en_uk", "en_us", "es", "fi", "fr", "hu",
                        "it", "ja", "ko", "nl", "no", "pt", "ro", "ru", "sk", "sl", "sv", "th",
                        "tr", "uk", "zh")

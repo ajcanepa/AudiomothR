@@ -7,11 +7,11 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "AudiomothR: Acoustic Processing of AudioMoth Recordings with BirdNET"
 type: software
-version: 0.4.0
+version: 0.4.1
 # DOI of all versions (concept DOI): it always resolves to the latest one.
 # Zenodo gives each release its own DOI.
 doi: 10.5281/zenodo.23646408
-date-released: 2026-11-13
+date-released: 2026-12-19
 license: GPL-3.0-or-later
 repository-code: "https://github.com/ajcanepa/AudiomothR"
 authors:
@@ -28,7 +28,7 @@ authors:
     family-names: Barbero-Aparicio
     orcid: "https://orcid.org/0000-0002-3269-0806"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
-  - given-names: Julia
+  - given-names: Julia Paula
     family-names: Guerra Carande
     orcid: "https://orcid.org/0000-0002-7398-3402"
     affiliation: "Departamento de Anatomía, Biología Celular y Zoología, Universidad de Extremadura"
@@ -37,7 +37,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-6450-3605"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
   - given-names: Alicia
-    family-names: Olivares
+    family-names: Olivares Gil
     orcid: "https://orcid.org/0000-0002-3378-197X"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
   - given-names: Raúl

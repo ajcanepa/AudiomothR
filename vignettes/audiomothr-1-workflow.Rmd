@@ -5,9 +5,9 @@ author:
   - Antonio Canepa-Oneto
   - Patricia de la Fuente Gamero
   - José Antonio Barbero-Aparicio
-  - Julia Guerra Carande
+  - Julia Paula Guerra Carande
   - Claudia Fernández-Ruiz
-  - Alicia Olivares
+  - Alicia Olivares Gil
   - Raúl Marticorena-Sánchez
 date: "`r format(Sys.Date(), '%Y-%m-%d')`"
 abstract: |
@@ -139,13 +139,15 @@ with `language`).
 setup_birdnet()
 ```
 
-The first time, this installs Python, TensorFlow and the BirdNET model
-(about 3 GB, a few minutes, with an Internet connection). It is done once
-per computer. When it finishes it prints something like:
+The first time, this installs Python, BirdNET and its model (a few minutes,
+with an Internet connection; about 600 MB with birdnetR 1.x, or 3 GB with
+birdnetR 0.3.2, which also installs TensorFlow). It is done once per
+computer. Both versions of birdnetR give the same results. When it finishes
+it prints something like:
 
 ```
 ✔ BirdNET v2.4 is ready (6522 classes; common names in "en_uk").
-ℹ Model in '/home/you/.local/share/birdnet/models/v2.4/TFLite'.
+ℹ Model in '/home/you/.local/share/birdnet/acoustic-models/v2.4/tf'.
 ```
 
 If it is not run, the first `analyze_birdnet()` does it.

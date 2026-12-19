@@ -50,9 +50,9 @@ looks for, and validate the detections by ear before publishing them.
 | **R ≥ 4.1** | Yes | — | <https://cran.r-project.org> |
 | R packages `birdnetR`, `tuneR`, `processx`, `cli`, `reticulate`, `rlang`, `jsonlite` | Yes | BirdNET, audio, external programs, messages | Installed with AudiomothR |
 | **ffmpeg** | Yes | Converting audio to 48 kHz, clips and MP4 videos | Linux: `sudo apt install ffmpeg` · macOS: `brew install ffmpeg` · Windows: `winget install ffmpeg` |
-| **Internet connection** (first time only) | Yes | birdnetR downloads its Python, TensorFlow and the BirdNET model | Automatic: Python does not need to be installed by hand |
+| **Internet connection** (first time only) | Yes | birdnetR downloads its Python environment and the BirdNET model | Automatic: Python does not need to be installed by hand |
 | Internet connection (later) | No | Only for `gbif_species_list()` (species observed around the site, from GBIF) and the map of the report | — |
-| ~3 GB of disk | Yes | Python environment of BirdNET (Python 3.11 and TensorFlow 2.15, in the reticulate/uv cache) and the model (73 MB) | Automatic with `setup_birdnet()` (or the first `analyze_birdnet()`) |
+| 0.6 to 3 GB of disk | Yes | Python environment of BirdNET, in the reticulate/uv cache (about 600 MB with birdnetR 1.x, ONNX Runtime and LiteRT; about 3 GB with birdnetR 0.3.2, TensorFlow), and the model (77 MB) | Automatic with `setup_birdnet()` (or the first `analyze_birdnet()`) |
 | `seewave` | No | Spectrogram computation (AudiomothR has an equivalent one of its own) | `install.packages("seewave")` |
 | `rstudioapi` or `tcltk` | No | Dialog to choose the card folder | Come with RStudio / R |
 | **Quarto ≥ 1.4**, `knitr`, `rmarkdown` | No | PDF report (`create_report()`); no LaTeX needed | Included in RStudio and Positron; otherwise <https://quarto.org> |
@@ -64,7 +64,7 @@ looks for, and validate the detections by ear before publishing them.
 ```r
 install.packages("remotes")
 remotes::install_github("ajcanepa/AudiomothR")            # latest version
-remotes::install_github("ajcanepa/AudiomothR@v0.4.0")     # a given version
+remotes::install_github("ajcanepa/AudiomothR@v0.4.1")     # a given version
 # With the vignettes, to read them with browseVignettes("AudiomothR"):
 remotes::install_github("ajcanepa/AudiomothR", build_vignettes = TRUE)
 ```
@@ -80,26 +80,31 @@ Check that everything is ready:
 ```r
 library(AudiomothR)
 check_requirements()   # what is installed, what is missing, language of the names
-setup_birdnet()        # the 1st time: installs Python, TensorFlow and the BirdNET model (a few minutes)
+setup_birdnet()        # the 1st time: installs Python, BirdNET and its model (a few minutes)
 ```
 
 `setup_birdnet()` works the same on **Windows, macOS (Intel and Apple
-silicon) and Linux**: birdnetR installs its own Python with uv, so neither
-Python nor TensorFlow have to be installed by hand, and AudiomothR downloads
-the BirdNET model itself (with retries and an integrity check) into the folder
-where BirdNET looks for it:
+silicon) and Linux**: birdnetR installs its own Python with uv, so Python
+does not have to be installed by hand. AudiomothR works with **birdnetR
+0.3.2** (the version on CRAN in December 2026) and with **birdnetR 1.x** (a
+new interface, lighter: no TensorFlow), with the same results. The model is
+kept in:
 
-| System | Model folder |
-|---|---|
-| Windows | `%APPDATA%\birdnet\models\v2.4\TFLite` |
-| macOS | `~/Library/Application Support/birdnet/models/v2.4/TFLite` |
-| Linux | `~/.local/share/birdnet/models/v2.4/TFLite` |
+| System | birdnetR 1.x | birdnetR 0.3.2 |
+|---|---|---|
+| Windows | `%APPDATA%\birdnet\acoustic-models\v2.4\tf` | `%APPDATA%\birdnet\models\v2.4\TFLite` |
+| macOS | `~/Library/Application Support/birdnet/acoustic-models/v2.4/tf` | `~/Library/Application Support/birdnet/models/v2.4/TFLite` |
+| Linux | `~/.local/share/birdnet/acoustic-models/v2.4/tf` | `~/.local/share/birdnet/models/v2.4/TFLite` |
+
+With birdnetR 0.3.2, AudiomothR downloads the model itself (with retries
+and an integrity check), because the download of that version fails on slow
+connections; birdnetR 1.x downloads it by itself.
 
 Besides R, only **ffmpeg** has to be installed (see the table above) and, for
-the report, Quarto. On Windows, TensorFlow needs the *Microsoft Visual C++
-Redistributable*, which almost every computer already has; if loading BirdNET
-fails with a message about `msvcp140.dll`, install it from
-<https://aka.ms/vs/17/release/vc_redist.x64.exe>.
+the report, Quarto. On Windows, the TensorFlow of birdnetR 0.3.2 needs the
+*Microsoft Visual C++ Redistributable*, which almost every computer already
+has; if loading BirdNET fails with a message about `msvcp140.dll`, install it
+from <https://aka.ms/vs/17/release/vc_redist.x64.exe>.
 
 ## 3. Quick start (everything in one call)
 
@@ -418,7 +423,7 @@ Recordings at 250 kHz take longer (they are first converted to 48 kHz).
 | `There is no CONFIG.TXT` | Choose the root folder of the card, not a daily folder (or give `coordinates` to read a copy without `CONFIG.TXT`) |
 | I cannot find the files (examples, spectrograms, videos, pages) | They are in the results folder (`am$output`); the message of each function gives the full path. A folder in `tempdir()` is deleted when R closes |
 | The validation page does not open in Firefox ("File not found") on Ubuntu | Firefox (and Chromium) installed as a *snap* cannot open files in `/tmp`: open the page in the Viewer of RStudio or in another browser, or use a results folder outside `/tmp` |
-| The first run of BirdNET takes long | Normal: it installs Python and TensorFlow and downloads the model once (run `setup_birdnet()` beforehand) |
+| The first run of BirdNET takes long | Normal: it installs Python and BirdNET and downloads the model once (run `setup_birdnet()` beforehand) |
 | `Cannot download the BirdNET v2.4 model` | Check the connection and run `setup_birdnet()` again, or download the zip shown in the message and unzip it into the model folder (see Installation) |
 | `Give the results folder with output` | In scripts (`Rscript`) the results folder must be given: `output = "~/AudiomothR_results/box_01"` |
 | Species from other continents | Check that `location_filter = TRUE` and that the coordinates are right (latitude first; west negative) |
@@ -488,10 +493,10 @@ BirdNET is replaced by a mock in the tests, so they run without Python.
 
 If you use AudiomothR, cite the version you used (`citation("AudiomothR")`):
 
-> Canepa-Oneto A, de la Fuente Gamero P, Barbero-Aparicio JA, Guerra Carande J,
-> Fernández-Ruiz C, Olivares A, Marticorena-Sánchez R (2026). *AudiomothR:
+> Canepa-Oneto A, de la Fuente Gamero P, Barbero-Aparicio JA, Guerra Carande JP,
+> Fernández-Ruiz C, Olivares Gil A, Marticorena-Sánchez R (2026). *AudiomothR:
 > Acoustic Processing of AudioMoth Recordings with BirdNET*. R package
-> version 0.4.0. <https://doi.org/10.5281/zenodo.23646408>
+> version 0.4.1. <https://doi.org/10.5281/zenodo.23646408>
 
 Each version published on GitHub is archived in Zenodo with its own DOI; the
 DOI above always resolves to the latest version.

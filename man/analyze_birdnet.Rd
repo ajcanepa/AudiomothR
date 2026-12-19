@@ -28,12 +28,12 @@ analysis).}
 
 \item{language}{Language of the common names. By default, the language of
 the operating system (see \code{\link[=check_requirements]{check_requirements()}}); codes such as \code{"es"},
-\code{"en_us"}, \code{"en_uk"}, \code{"fr"}, \code{"de"}, \code{"pt"}... Polish (\code{"pl"}) is not
-accepted: its label file in BirdNET v2.4 is wrong.}
+\code{"en_us"}, \code{"en_uk"}, \code{"fr"}, \code{"de"}, \code{"pt"}... Polish (\code{"pl"}) needs
+birdnetR 1.0 or later (with older versions its labels are wrong).}
 
-\item{version}{Version of the BirdNET model (see
-\code{\link[birdnetR:birdnet_model_tflite]{birdnetR::birdnet_model_tflite()}}). It is stored in the column \code{model}
-and quoted by \code{\link[=export_observation]{export_observation()}} in the notes.}
+\item{version}{Version of the BirdNET model (\code{"v2.4"}, the one that the
+taxonomic tables of the package cover). It is stored in the column
+\code{model} and quoted by \code{\link[=export_observation]{export_observation()}} in the notes.}
 
 \item{location_filter}{Filter the species by location and week (see
 "Which species BirdNET looks for"). Not applied when \code{species_list} is
@@ -64,7 +64,8 @@ warns, and the recordings are listed in the column \code{analysis}.}
 \code{am} with \code{am$detections} (data frame).
 }
 \description{
-Uses the BirdNET v2.4 model through the birdnetR package.
+Uses the BirdNET v2.4 model through the birdnetR package (version 0.3.2
+or 1.x; both give the same results).
 }
 \details{
 \strong{Which species BirdNET looks for.} BirdNET v2.4 knows about 6,500
@@ -124,8 +125,8 @@ At the end, \verb{AudioMoth_<ID>_detections.csv} is saved (see
 }
 \examples{
 \dontrun{
-# Not run: the first time it installs Python, TensorFlow and the BirdNET
-# model (about 3 GB, a few minutes)
+# Not run: the first time it installs Python, BirdNET and its model
+# (a few minutes)
 card <- system.file("extdata", "example", "card", package = "AudiomothR")
 am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
 am <- analyze_birdnet(am)

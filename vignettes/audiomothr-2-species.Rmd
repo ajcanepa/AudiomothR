@@ -5,9 +5,9 @@ author:
   - Antonio Canepa-Oneto
   - Patricia de la Fuente Gamero
   - José Antonio Barbero-Aparicio
-  - Julia Guerra Carande
+  - Julia Paula Guerra Carande
   - Claudia Fernández-Ruiz
-  - Alicia Olivares
+  - Alicia Olivares Gil
   - Raúl Marticorena-Sánchez
 date: "`r format(Sys.Date(), '%Y-%m-%d')`"
 abstract: |

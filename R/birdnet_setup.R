@@ -1,12 +1,14 @@
 # Installation of BirdNET: the Python environment (installed by birdnetR with
 # uv) and the model files.
 #
-# The Python package 'birdnet' (0.1.7, used by birdnetR 0.3.2) downloads the
+# The Python package 'birdnet' 0.1.7 (used by birdnetR 0.3.2) downloads the
 # model from Zenodo with a 30 s timeout and no retries, and a slow or
 # interrupted connection makes it fail ("Failed to download the file. Status
-# code: 200"). AudiomothR downloads the model itself first, with retries and
-# an MD5 check, into the folder where 'birdnet' looks for it, so that
-# 'birdnet' finds it and does not download anything.
+# code: 200"). With birdnetR 0.x, AudiomothR downloads the model itself
+# first, with retries and an MD5 check, into the folder where 'birdnet' looks
+# for it, so that 'birdnet' finds it and does not download anything.
+# 'birdnet' 1.x (birdnetR 1.x) retries its downloads and keeps the model in
+# another folder: there AudiomothR leaves the download to it.
 
 # BirdNET v2.4 TFLite model (Zenodo record 15050749), as expected by birdnet 0.1.7
 birdnet_model_files <- list(
@@ -21,15 +23,22 @@ birdnet_model_files <- list(
 #'
 #' Windows: %APPDATA%/birdnet; macOS: ~/Library/Application Support/birdnet;
 #' Linux: ~/.local/share/birdnet (as in birdnet.utils.get_app_data_path()).
+#' Below it, 'birdnet' 0.1.7 uses models/v2.4/TFLite and 'birdnet' 1.x
+#' acoustic-models/v2.4/tf.
 #' @noRd
-birdnet_model_dir <- function(version = "v2.4") {
+birdnet_model_dir <- function(version = "v2.4", v1 = FALSE) {
+  if (v1) return(file.path(birdnet_app_dir(), "acoustic-models", version, "tf"))
+  file.path(birdnet_app_dir(), "models", version, "TFLite")
+}
+
+birdnet_app_dir <- function() {
   base <- switch(
     if (.Platform$OS.type == "windows") "windows" else if (Sys.info()[["sysname"]] == "Darwin") "mac" else "linux",
     windows = Sys.getenv("APPDATA"),
     mac = file.path(path.expand("~"), "Library", "Application Support"),
     linux = file.path(path.expand("~"), ".local", "share")
   )
-  file.path(base, "birdnet", "models", version, "TFLite")
+  file.path(base, "birdnet")
 }
 
 #' TRUE when the model files are complete
@@ -76,19 +85,25 @@ ensure_birdnet_model <- function(version = "v2.4", attempts = 3) {
 #' Installs and checks BirdNET
 #'
 #' Prepares everything [analyze_birdnet()] needs, so that the first analysis
-#' does not stop half-way: downloads the BirdNET model (with retries and an
-#' integrity check), lets birdnetR install its Python environment (Python
-#' 3.11, TensorFlow and the 'birdnet' package, about 3 GB, with uv; nothing
-#' has to be installed by hand on Windows, macOS or Linux) and loads the
-#' model once. It only takes time the first time; afterwards it returns at
-#' once. Running it is optional: [analyze_birdnet()] does the same when needed.
+#' does not stop half-way: lets birdnetR install its Python environment (with
+#' uv; nothing has to be installed by hand on Windows, macOS or Linux),
+#' downloads the BirdNET model and loads it once. It only takes time the
+#' first time; afterwards it returns at once. Running it is optional:
+#' [analyze_birdnet()] does the same when needed.
+#'
+#' With birdnetR 1.x the environment has Python 3.11 to 3.13, ONNX Runtime
+#' and LiteRT (about 600 MB), and the Python package 'birdnet' downloads the
+#' model. With birdnetR 0.3.2 it has Python 3.11 and TensorFlow (about 3 GB),
+#' and AudiomothR downloads the model itself first, with retries and an
+#' integrity check, because the download of 'birdnet' 0.1.7 fails on slow
+#' connections.
 #'
 #' @param version Version of the BirdNET model.
 #' @param language Language of the common names to check.
 #' @return Invisibly, `TRUE` when BirdNET works.
 #' @examples
 #' \dontrun{
-#' # Not run: it installs Python, TensorFlow and the BirdNET model (about 3 GB)
+#' # Not run: it installs Python, BirdNET and its model (600 MB to 3 GB)
 #' setup_birdnet()
 #' }
 #' @export
@@ -98,7 +113,7 @@ setup_birdnet <- function(version = "v2.4", language = default_language()) {
   model <- quiet_python(bn_load_model(version, language, 1L))
   labels <- bn_labels(model, language)
   inform(c("v" = "BirdNET {version} is ready ({nrow(labels)} classes; common names in {.val {language}}).",
-           "i" = "Model in {.file {birdnet_model_dir(version)}}."))
+           "i" = "Model in {.file {birdnet_model_dir(version, v1 = birdnetr_v1())}}."))
   invisible(TRUE)
 }
 
@@ -106,9 +121,11 @@ setup_birdnet <- function(version = "v2.4", language = default_language()) {
 #' a mock function in the tests)
 #' @noRd
 bn_prepare <- function(version) {
-  ensure_birdnet_model(version)
+  v1 <- birdnetr_v1()
+  if (!v1) ensure_birdnet_model(version)   # birdnet 1.x downloads it itself, with retries
   if (!reticulate::py_available(initialize = FALSE)) {
-    inform("Starting BirdNET (the first time birdnetR installs Python and TensorFlow, about 3 GB; it may take a few minutes)...")
+    size <- if (v1) "about 600 MB" else "Python and TensorFlow, about 3 GB"
+    inform("Starting BirdNET (the first time birdnetR installs its Python environment, {size}; it may take a few minutes)...")
   }
   bn_start_python()
 }

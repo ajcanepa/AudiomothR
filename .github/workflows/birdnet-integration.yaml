@@ -1,8 +1,11 @@
 # Real BirdNET analysis of the example card on Windows, macOS and Linux:
-# checks that setup_birdnet() installs Python, TensorFlow and the model with
+# checks that setup_birdnet() installs Python, BirdNET and the model with
 # nothing else installed by hand, and that the results are the expected ones.
-# It downloads about 3 GB per system, so it only runs on demand (Actions tab,
-# "Run workflow") and once a week, not on every push.
+# Two versions of birdnetR: the one on CRAN and the development version of
+# GitHub (birdnetR 1.x, a new interface), so that a new release of birdnetR
+# is tested before it reaches CRAN. It downloads 600 MB to 3 GB per job, so
+# it only runs on demand (Actions tab, "Run workflow") and once a week, not
+# on every push.
 on:
   workflow_dispatch:
   schedule:
@@ -15,12 +18,13 @@ permissions: read-all
 jobs:
   birdnet:
     runs-on: ${{ matrix.os }}
-    name: BirdNET on ${{ matrix.os }}
+    name: BirdNET on ${{ matrix.os }} (birdnetR ${{ matrix.birdnetr }})
 
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+        birdnetr: [cran, github]
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -34,19 +38,25 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: local::.
+          extra-packages: ${{ matrix.birdnetr == 'github' && 'local::., github::birdnet-team/birdnetR' || 'local::.' }}
           needs: check
 
       - name: Install BirdNET and analyse the example card
         shell: Rscript {0}
         run: |
           library(AudiomothR)
+          cat("birdnetR", as.character(packageVersion("birdnetR")), "\n")
           setup_birdnet(language = "en_us")
           card <- system.file("extdata", "example", "card", package = "AudiomothR")
           am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
           am <- analyze_birdnet(am, language = "en_us", stop_on_error = TRUE)
           d <- am$detections
           print(d[, c("local_time", "scientific_name", "confidence", "no_doubts")])
+          # The same detections as the example of the package, with both versions
+          # (a small tolerance for the arithmetic of each system)
+          ref <- read_detections(system.file("extdata", "example", "birdnet_detections.csv", package = "AudiomothR"))
+          cols <- c("file", "start_s", "end_s", "scientific_name", "confidence", "no_doubts", "event", "location_prob")
           stopifnot(nrow(d) == 6,
                     length(unique(d$scientific_name)) == 4,
-                    abs(max(d$confidence[d$scientific_name == "Cettia cetti"]) - 0.82) < 0.01)
+                    abs(max(d$confidence[d$scientific_name == "Cettia cetti"]) - 0.82) < 0.01,
+                    isTRUE(all.equal(as.data.frame(d[, cols]), as.data.frame(ref[, cols]), check.attributes = FALSE, tolerance = 0.002)))

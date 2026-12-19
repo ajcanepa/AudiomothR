@@ -41,6 +41,7 @@ test_that("invalid arguments fail before anything is changed", {
   before <- list.files(am$output, recursive = TRUE)
   expect_error(analyze_birdnet(am, sensitivity = 3), "sensitivity")
   expect_error(analyze_birdnet(am, min_confidence = 50), "did you mean")
+  local_mocked_bindings(birdnetr_v1 = function() FALSE)   # Polish is refused with birdnetR 0.x
   expect_error(analyze_birdnet(am, language = "pl"), "Polish")
   expect_error(analyze_birdnet(am, language = "xx"), "Unknown")
   expect_equal(list.files(am$output, recursive = TRUE), before)
