@@ -70,12 +70,12 @@ output <- file.path(tempdir(), "AudiomothR_results", "box_01")
 
 am <- read_audiomoth(card_1, coordinates = "41.00, -3.00", site = "River - bridge",
                      output = output, copy_to = TRUE)
-#> ℹ /tmp/RtmpWfm4gg/AudiomothR_results/box_01 is in the temporary folder of R: it
+#> ℹ /tmp/RtmpiIvIbn/AudiomothR_results/box_01 is in the temporary folder of R: it
 #>   is deleted when R closes.
 #>   For your own recordings give a folder of your own, e.g. `output =
 #>   "~/AudiomothR_results/box_01"`.
 #> Copying the card to
-#> /tmp/RtmpWfm4gg/AudiomothR_results/box_01/recordings/20261007-20261007: 9 files
+#> /tmp/RtmpiIvIbn/AudiomothR_results/box_01/recordings/20261007-20261007: 9 files
 #> (2 MB).
 #> ✔ Card copied (9 files): the analysis uses the copy, and the card can be
 #>   formatted once you have checked it.
@@ -83,10 +83,10 @@ am <- read_audiomoth(card_1, coordinates = "41.00, -3.00", site = "River - bridg
 #> 
 #> ── AudioMoth FACADE0012345678 ──────────────────────────────────────────────────
 #> 
-#> • Card: /tmp/RtmpWfm4gg/card_20261007 (copied)
+#> • Card: /tmp/RtmpiIvIbn/card_20261007 (copied)
 #> 
 #> • Copy of the card (used from now on):
-#> /tmp/RtmpWfm4gg/AudiomothR_results/box_01/recordings/20261007-20261007
+#> /tmp/RtmpiIvIbn/AudiomothR_results/box_01/recordings/20261007-20261007
 #> 
 #> • Site of this card: River - bridge (41, -3; ±698 m; source: argument)
 #> 
@@ -102,7 +102,7 @@ am <- read_audiomoth(card_1, coordinates = "41.00, -3.00", site = "River - bridg
 #> 
 #> • Temperature: 12.5 to 16.3 °C
 #> 
-#> • Results in: /tmp/RtmpWfm4gg/AudiomothR_results/box_01
+#> • Results in: /tmp/RtmpiIvIbn/AudiomothR_results/box_01
 ```
 
 ### Some days later: the next card
@@ -115,7 +115,7 @@ so its new coordinates and site are given:
 am <- read_audiomoth(card_2, coordinates = "41.03, -2.97", site = "Pine forest",
                      output = output, copy_to = TRUE)
 #> Copying the card to
-#> /tmp/RtmpWfm4gg/AudiomothR_results/box_01/recordings/20261015-20261015: 9 files
+#> /tmp/RtmpiIvIbn/AudiomothR_results/box_01/recordings/20261015-20261015: 9 files
 #> (2 MB).
 #> ✔ Card copied (9 files): the analysis uses the copy, and the card can be
 #>   formatted once you have checked it.
@@ -123,10 +123,10 @@ am <- read_audiomoth(card_2, coordinates = "41.03, -2.97", site = "Pine forest",
 #> 
 #> ── AudioMoth FACADE0012345678 ──────────────────────────────────────────────────
 #> 
-#> • Card: /tmp/RtmpWfm4gg/card_20261015 (copied)
+#> • Card: /tmp/RtmpiIvIbn/card_20261015 (copied)
 #> 
 #> • Copy of the card (used from now on):
-#> /tmp/RtmpWfm4gg/AudiomothR_results/box_01/recordings/20261015-20261015
+#> /tmp/RtmpiIvIbn/AudiomothR_results/box_01/recordings/20261015-20261015
 #> 
 #> • Site of this card: Pine forest (41.03, -2.97; ±698 m; source: argument)
 #> 
@@ -145,7 +145,7 @@ am <- read_audiomoth(card_2, coordinates = "41.03, -2.97", site = "Pine forest",
 #> 
 #> • Temperature: 11.7 to 34.4 °C
 #> 
-#> • Results in: /tmp/RtmpWfm4gg/AudiomothR_results/box_01
+#> • Results in: /tmp/RtmpiIvIbn/AudiomothR_results/box_01
 ```
 
 The summary now says *Deployments of this box: 2*. The deployments are
@@ -228,7 +228,7 @@ species_summary(am)
 #> 3         0.6319           0.632        0.2354                  0
 obs <- export_observation(am, min_confidence = 0.5, min_detections = 1)
 #> ✔ 3 records (3 species) for Observation.org in
-#>   /tmp/RtmpWfm4gg/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
+#>   /tmp/RtmpiIvIbn/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
 #> ℹ Criteria: confidence ≥ 0.5, ≥ 1 detection per species and day.
 obs[, c("date", "scientific name", "lat", "lng", "accuracy")]
 #>         date         scientific name lat lng accuracy
@@ -258,7 +258,7 @@ am <- read_audiomoth(copies[2], output = output)
 #> 
 #> ── AudioMoth FACADE0012345678 ──────────────────────────────────────────────────
 #> • Folder:
-#> /tmp/RtmpWfm4gg/AudiomothR_results/box_01/recordings/20261015-20261015
+#> /tmp/RtmpiIvIbn/AudiomothR_results/box_01/recordings/20261015-20261015
 #> • Site of this card: Pine forest (41.03, -2.97; ±698 m; source: argument)
 #> • Deployments of this box: 2 (River - bridge, Pine forest)
 #> • Map:
@@ -268,7 +268,7 @@ am <- read_audiomoth(copies[2], output = output)
 #> • 10 with problems: duration < 3 s
 #> • Battery: 4.9 V → 4.5 V
 #> • Temperature: 11.7 to 34.4 °C
-#> • Results in: /tmp/RtmpWfm4gg/AudiomothR_results/box_01
+#> • Results in: /tmp/RtmpiIvIbn/AudiomothR_results/box_01
 ```
 
 Nothing is copied or analysed again: the card was read before, so its
@@ -438,11 +438,11 @@ See `citation("AudiomothR")` and the references of
 sessionInfo()
 #> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -457,14 +457,14 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] AudiomothR_0.4.0
+#> [1] AudiomothR_0.4.1
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] digest_0.6.39     desc_1.4.3        R6_2.6.1          fastmap_1.2.0    
-#>  [5] xfun_0.62         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
+#>  [5] xfun_0.64         cachem_1.1.0      knitr_1.52        htmltools_0.5.9  
 #>  [9] rmarkdown_2.32    lifecycle_1.0.5   ps_1.9.3          cli_3.6.6        
-#> [13] processx_3.9.0    sass_0.4.10       pkgdown_2.2.1     textshaping_1.0.5
-#> [17] jquerylib_0.1.4   systemfonts_1.3.2 compiler_4.6.2    tools_4.6.2      
-#> [21] ragg_1.5.2        bslib_0.12.0      evaluate_1.0.5    yaml_2.3.12      
+#> [13] processx_3.10.0   sass_0.5.0        pkgdown_2.2.1     textshaping_1.1.0
+#> [17] jquerylib_0.1.4   systemfonts_1.3.6 compiler_4.6.2    tools_4.6.2      
+#> [21] ragg_1.6.0        bslib_0.12.0      evaluate_1.0.5    yaml_2.3.12      
 #> [25] otel_0.3.0        jsonlite_2.0.0    rlang_1.3.0       fs_2.1.0
 ```

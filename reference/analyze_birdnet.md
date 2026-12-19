@@ -1,6 +1,7 @@
 # Analyses the recordings with BirdNET
 
-Uses the BirdNET v2.4 model through the birdnetR package.
+Uses the BirdNET v2.4 model through the birdnetR package (version 0.3.2
+or 1.x; both give the same results).
 
 ## Usage
 
@@ -39,14 +40,14 @@ analyze_birdnet(
   operating system (see
   [`check_requirements()`](https://ajcanepa.github.io/AudiomothR/reference/check_requirements.md));
   codes such as `"es"`, `"en_us"`, `"en_uk"`, `"fr"`, `"de"`, `"pt"`...
-  Polish (`"pl"`) is not accepted: its label file in BirdNET v2.4 is
-  wrong.
+  Polish (`"pl"`) needs birdnetR 1.0 or later (with older versions its
+  labels are wrong).
 
 - version:
 
-  Version of the BirdNET model (see
-  [`birdnetR::birdnet_model_tflite()`](https://birdnet-team.github.io/birdnetR/reference/birdnet_model_load.html)).
-  It is stored in the column `model` and quoted by
+  Version of the BirdNET model (`"v2.4"`, the one that the taxonomic
+  tables of the package cover). It is stored in the column `model` and
+  quoted by
   [`export_observation()`](https://ajcanepa.github.io/AudiomothR/reference/export_observation.md)
   in the notes.
 
@@ -167,8 +168,8 @@ and `am$recordings` gains the column `analysis` ("ok", "error: ..." or
 
 ``` r
 if (FALSE) { # \dontrun{
-# Not run: the first time it installs Python, TensorFlow and the BirdNET
-# model (about 3 GB, a few minutes)
+# Not run: the first time it installs Python, BirdNET and its model
+# (a few minutes)
 card <- system.file("extdata", "example", "card", package = "AudiomothR")
 am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
 am <- analyze_birdnet(am)

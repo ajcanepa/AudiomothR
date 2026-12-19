@@ -157,7 +157,7 @@ If it is interrupted, running it again continues where it stopped. When
 ``` r
 if (FALSE) { # \dontrun{
 # Not run: it reads a real card and runs BirdNET, which is installed the
-# first time (Python, TensorFlow and the model: about 3 GB)
+# first time (Python, BirdNET and its model)
 am <- process_audiomoth(
   coordinates = "41.123456, -3.123456",    # copied from Google Earth
   output = "~/AudiomothR_results/box_01",

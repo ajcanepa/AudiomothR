@@ -124,12 +124,14 @@ changed later with `language`).
 setup_birdnet()
 ```
 
-The first time, this installs Python, TensorFlow and the BirdNET model
-(about 3 GB, a few minutes, with an Internet connection). It is done
-once per computer. When it finishes it prints something like:
+The first time, this installs Python, BirdNET and its model (a few
+minutes, with an Internet connection; about 600 MB with birdnetR 1.x, or
+3 GB with birdnetR 0.3.2, which also installs TensorFlow). It is done
+once per computer. Both versions of birdnetR give the same results. When
+it finishes it prints something like:
 
     ✔ BirdNET v2.4 is ready (6522 classes; common names in "en_uk").
-    ℹ Model in '/home/you/.local/share/birdnet/models/v2.4/TFLite'.
+    ℹ Model in '/home/you/.local/share/birdnet/acoustic-models/v2.4/tf'.
 
 If it is not run, the first
 [`analyze_birdnet()`](https://ajcanepa.github.io/AudiomothR/reference/analyze_birdnet.md)
@@ -252,12 +254,12 @@ am <- read_audiomoth(
   output = output,                       # results folder of this box
   copy_to = TRUE                         # copy the card to the disk and work on the copy
 )
-#> ℹ /tmp/RtmphUrUxv/AudiomothR_results/box_01 is in the temporary folder of R: it
+#> ℹ /tmp/RtmpdSh3OU/AudiomothR_results/box_01 is in the temporary folder of R: it
 #>   is deleted when R closes.
 #>   For your own recordings give a folder of your own, e.g. `output =
 #>   "~/AudiomothR_results/box_01"`.
 #> Copying the card to
-#> /tmp/RtmphUrUxv/AudiomothR_results/box_01/recordings/20261007-20261015: 17
+#> /tmp/RtmpdSh3OU/AudiomothR_results/box_01/recordings/20261007-20261015: 17
 #> files (4 MB).
 #> ✔ Card copied (17 files): the analysis uses the copy, and the card can be
 #>   formatted once you have checked it.
@@ -269,7 +271,7 @@ am <- read_audiomoth(
 #> (copied)
 #> 
 #> • Copy of the card (used from now on):
-#> /tmp/RtmphUrUxv/AudiomothR_results/box_01/recordings/20261007-20261015
+#> /tmp/RtmpdSh3OU/AudiomothR_results/box_01/recordings/20261007-20261015
 #> 
 #> • Site of this card: Fictitious example site (41, -3; ±698 m; source: argument)
 #> 
@@ -285,7 +287,7 @@ am <- read_audiomoth(
 #> 
 #> • Temperature: 11.7 to 34.4 °C
 #> 
-#> • Results in: /tmp/RtmphUrUxv/AudiomothR_results/box_01
+#> • Results in: /tmp/RtmpdSh3OU/AudiomothR_results/box_01
 ```
 
 > **This vignette saves everything in the temporary folder of R**
@@ -336,7 +338,7 @@ names(am)
 #>  [1] "folder"      "card_folder" "config"      "location"    "site"       
 #>  [6] "deployment"  "time_zone"   "output"      "recordings"  "deployments"
 am$folder          # the copy of the card, used from now on
-#> [1] "/tmp/RtmphUrUxv/AudiomothR_results/box_01/recordings/20261007-20261015"
+#> [1] "/tmp/RtmpdSh3OU/AudiomothR_results/box_01/recordings/20261007-20261015"
 am$card_folder     # the original card
 #> [1] "/home/runner/work/_temp/Library/AudiomothR/extdata/example/card"
 ```
@@ -659,7 +661,7 @@ examples <- extract_examples(am, species, min_confidence = 0.5, margin_s = 0.5)
 #> Creating examples ■■■■■■■■■■■■■■■■                  50% | ETA:  3s
 #> Creating examples ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> ✔ 2 examples of 2 species in
-#>   /tmp/RtmphUrUxv/AudiomothR_results/box_01/examples.
+#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/examples.
 basename(c(examples$wav, examples$png, examples$mp4))
 #> [1] "Cettia_cetti_01_conf82_20261007_091547.wav"           
 #> [2] "Troglodytes_troglodytes_01_conf63_20261007_100504.wav"
@@ -697,7 +699,7 @@ of the card, with
 wav <- am$recordings$path[am$recordings$valid][1]
 png <- spectrogram_image(wav, file.path(tempdir(), "my_spectrogram.png"),
                          title = "My first spectrogram", max_freq = 10000)
-#> ✔ Spectrogram in /tmp/RtmphUrUxv/my_spectrogram.png.
+#> ✔ Spectrogram in /tmp/RtmpdSh3OU/my_spectrogram.png.
 file.exists(png)
 #> [1] TRUE
 ```
@@ -717,7 +719,7 @@ checked by ear on a web page:
 
 page <- create_validation(am, min_confidence = 0.5, open = FALSE)
 #> ✔ Validation page with 3 records in
-#>   /tmp/RtmphUrUxv/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.html.
+#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.html.
 #> ℹ Listen and decide, press Download decisions (CSV) and run
 #>   `export_observation(am)`: the decisions are applied automatically.
 ```
@@ -786,7 +788,7 @@ found):
 
 read_validation(am)[, c("date", "scientific_name", "decision", "new_name")]
 #> ℹ Decisions read from
-#>   /tmp/RtmphUrUxv/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv.
+#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv.
 #>         date         scientific_name decision       new_name
 #> 1 2026-10-07 Troglodytes troglodytes    valid           <NA>
 #> 2 2026-10-07       Motacilla cinerea     <NA> Motacilla alba
@@ -804,10 +806,10 @@ taken.
 
 obs <- export_observation(am)
 #> ℹ Validation applied
-#>   (/tmp/RtmphUrUxv/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv):
+#>   (/tmp/RtmpdSh3OU/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv):
 #>   1 valid, 0 not valid, 1 relabelled.
 #> ✔ 2 records (2 species) for Observation.org in
-#>   /tmp/RtmphUrUxv/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
+#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
 #> ℹ Criteria: confidence ≥ 0.8, ≥ 2 detections per species and day; records
 #>   validated by ear always included.
 obs[, c("date", "time", "scientific name", "is certain", "notes")]
@@ -833,7 +835,7 @@ The criteria can be changed, e.g. for this card:
 obs <- export_observation(am, min_confidence = 0.5, min_detections = 1, validation = FALSE,
                           overwrite = TRUE)
 #> ✔ 3 records (3 species) for Observation.org in
-#>   /tmp/RtmphUrUxv/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
+#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
 #> ℹ Criteria: confidence ≥ 0.5, ≥ 1 detection per species and day.
 obs[, c("date", "time", "scientific name", "is certain")]
 #>         date  time         scientific name is certain
@@ -1019,19 +1021,19 @@ citation("AudiomothR")
 #> To cite package 'AudiomothR' in publications use:
 #> 
 #>   Canepa-Oneto A, de la Fuente Gamero P, Barbero-Aparicio J, Guerra
-#>   Carande J, Fernández-Ruiz C, Olivares A, Marticorena-Sánchez R
+#>   Carande J, Fernández-Ruiz C, Olivares Gil A, Marticorena-Sánchez R
 #>   (2026). _AudiomothR: Acoustic Processing of AudioMoth Recordings with
 #>   BirdNET_. doi:10.5281/zenodo.23646408
-#>   <https://doi.org/10.5281/zenodo.23646408>. R package version 0.4.0,
+#>   <https://doi.org/10.5281/zenodo.23646408>. R package version 0.4.1,
 #>   <https://github.com/ajcanepa/AudiomothR>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
 #>     title = {{AudiomothR}: Acoustic Processing of {AudioMoth} Recordings with {BirdNET}},
-#>     author = {Antonio Canepa-Oneto and Patricia {de la Fuente Gamero} and José Antonio Barbero-Aparicio and Julia {Guerra Carande} and Claudia Fernández-Ruiz and Alicia Olivares and Raúl Marticorena-Sánchez},
+#>     author = {Antonio Canepa-Oneto and Patricia {de la Fuente Gamero} and José Antonio Barbero-Aparicio and Julia Paula {Guerra Carande} and Claudia Fernández-Ruiz and Alicia {Olivares Gil} and Raúl Marticorena-Sánchez},
 #>     year = {2026},
-#>     note = {R package version 0.4.0},
+#>     note = {R package version 0.4.1},
 #>     doi = {10.5281/zenodo.23646408},
 #>     url = {https://github.com/ajcanepa/AudiomothR},
 #>   }
@@ -1063,11 +1065,11 @@ built:
 sessionInfo()
 #> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.5 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -1082,20 +1084,20 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] AudiomothR_0.4.0
+#> [1] AudiomothR_0.4.1
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] Matrix_1.7-6       jsonlite_2.0.0     compiler_4.6.2     Rcpp_1.1.2        
-#>  [5] birdnetR_0.3.2     signal_1.8-1       jquerylib_0.1.4    systemfonts_1.3.2 
-#>  [9] textshaping_1.0.5  png_0.1-9          yaml_2.3.12        fastmap_1.2.0     
-#> [13] reticulate_1.47.0  lattice_0.23-1     R6_2.6.1           maptiles_0.13.0   
-#> [17] classInt_0.4-11    sf_1.1-3           knitr_1.52         MASS_7.3-66       
-#> [21] desc_1.4.3         units_1.0-1        DBI_1.3.0          bslib_0.12.0      
-#> [25] rlang_1.3.0        cachem_1.1.0       terra_1.9-50       xfun_0.62         
-#> [29] fs_2.1.0           sass_0.4.10        otel_0.3.0         seewave_2.2.4     
+#>  [5] birdnetR_0.3.2     signal_1.8-1       jquerylib_0.1.4    systemfonts_1.3.6 
+#>  [9] textshaping_1.1.0  png_0.1-9          yaml_2.3.12        fastmap_1.2.0     
+#> [13] reticulate_1.48.0  lattice_0.23-1     R6_2.6.1           maptiles_0.13.0   
+#> [17] classInt_0.4-11    sf_1.1-4           knitr_1.52         MASS_7.3-66       
+#> [21] desc_1.4.3         units_1.1-1        DBI_1.4.0          bslib_0.12.0      
+#> [25] rlang_1.3.0        cachem_1.1.0       terra_1.9-67       xfun_0.64         
+#> [29] fs_2.1.0           sass_0.5.0         otel_0.3.0         seewave_2.2.4     
 #> [33] cli_3.6.6          pkgdown_2.2.1      class_7.3-24       ps_1.9.3          
-#> [37] digest_0.6.39      grid_4.6.2         processx_3.9.0     lifecycle_1.0.5   
+#> [37] digest_0.6.39      grid_4.6.2         processx_3.10.0    lifecycle_1.0.5   
 #> [41] KernSmooth_2.23-27 proxy_0.4-29       evaluate_1.0.5     tuneR_1.4.7       
-#> [45] codetools_0.2-20   ragg_1.5.2         e1071_1.7-17       rmarkdown_2.32    
+#> [45] codetools_0.2-20   ragg_1.6.0         e1071_1.7-17       rmarkdown_2.32    
 #> [49] tools_4.6.2        htmltools_0.5.9
 ```

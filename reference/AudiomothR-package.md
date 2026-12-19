@@ -43,12 +43,13 @@ Authors:
 - José Antonio Barbero-Aparicio
   ([ORCID](https://orcid.org/0000-0002-3269-0806))
 
-- Julia Guerra Carande ([ORCID](https://orcid.org/0000-0002-7398-3402))
+- Julia Paula Guerra Carande
+  ([ORCID](https://orcid.org/0000-0002-7398-3402))
 
 - Claudia Fernández-Ruiz
   ([ORCID](https://orcid.org/0009-0005-6450-3605))
 
-- Alicia Olivares ([ORCID](https://orcid.org/0000-0002-3378-197X))
+- Alicia Olivares Gil ([ORCID](https://orcid.org/0000-0002-3378-197X))
 
 - Raúl Marticorena-Sánchez
   ([ORCID](https://orcid.org/0000-0002-2633-635X))

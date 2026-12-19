@@ -1,6 +1,38 @@
 # Changelog
 
-## AudiomothR 0.4.1 (in preparation)
+## AudiomothR 0.4.1
+
+### birdnetR 1.0
+
+- AudiomothR works with **birdnetR 1.x** as well as with birdnetR 0.3.2.
+  birdnetR 1.0 (not yet on CRAN in December 2026) has a new interface
+  (`birdnet_load()`, `birdnet_predict()`) and uses the Python package
+  `birdnet` 1.x, with ONNX Runtime and LiteRT instead of TensorFlow (a
+  Python environment of about 600 MB instead of 3 GB). AudiomothR
+  detects which interface is installed and uses it; nothing changes in
+  its own functions or arguments. The example card gives exactly the
+  same detections and confidences with both versions, so the cached
+  results of
+  [`analyze_birdnet()`](https://ajcanepa.github.io/AudiomothR/reference/analyze_birdnet.md)
+  are kept when birdnetR is updated (the versions used are written in
+  `metadata.txt` of each analysis).
+- With birdnetR 1.x, all the species above the threshold are kept in
+  each window (birdnetR 1.x keeps only 5 by default), the number of
+  computing `threads` is given to BirdNET as workers (at most the number
+  of cores), and the summary that `birdnet` prints after each recording
+  is silenced.
+- With birdnetR 1.x, the model is downloaded by `birdnet` itself (it
+  retries now) into `birdnet/acoustic-models/v2.4/tf`; AudiomothR still
+  downloads it itself with birdnetR 0.3.2.
+- Polish common names (`language = "pl"`) are accepted with birdnetR
+  1.x, whose `birdnet` repairs the label file; they are still refused
+  with birdnetR 0.3.2.
+- The weekly workflow with real BirdNET (`birdnet-integration.yaml`)
+  also runs with the development version of birdnetR from GitHub, and
+  checks that the detections of the example card are those of the
+  package.
+
+### Review of Julia Guerra Carande
 
 Changes after the review of Julia Guerra Carande (rOpenSci reviewer
 template).
@@ -43,7 +75,7 @@ template).
   [`analyze_birdnet()`](https://ajcanepa.github.io/AudiomothR/reference/analyze_birdnet.md)
   and
   [`process_audiomoth()`](https://ajcanepa.github.io/AudiomothR/reference/process_audiomoth.md)
-  are still not run, because they install BirdNET (about 3 GB).
+  are still not run, because they install BirdNET (600 MB to 3 GB).
 - Contribution guidelines (`.github/CONTRIBUTING.md`), a code of conduct
   (Contributor Covenant 2.1) and templates for the issues, linked from
   the README.
