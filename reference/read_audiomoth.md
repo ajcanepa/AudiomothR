@@ -151,7 +151,7 @@ am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
 #> • 10 with problems: duration < 3 s
 #> • Battery: 4.9 V → 4.5 V
 #> • Temperature: 11.7 to 34.4 °C
-#> • Results in: /tmp/RtmpSsUAB3/file22453a19e4f2
+#> • Results in: /tmp/RtmpkCYUsE/file221c2a8bce40
 head(am$recordings[, c("file", "start_local", "duration_s", "valid", "problem")])
 #>                                   file         start_local duration_s valid
 #> 1 FACADE0012345678_20261007_041500.WAV 2026-10-07 06:15:00       0.05 FALSE
@@ -172,7 +172,7 @@ head(am$recordings[, c("file", "start_local", "duration_s", "valid", "problem")]
 out <- tempfile()
 am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = out, copy_to = TRUE)
 #> Copying the card to
-#> /tmp/RtmpSsUAB3/file22455d4fd888/recordings/20261007-20261015: 17 files (4 MB).
+#> /tmp/RtmpkCYUsE/file221c6e0c58c/recordings/20261007-20261015: 17 files (4 MB).
 #> ✔ Card copied (17 files): the analysis uses the copy, and the card can be
 #>   formatted once you have checked it.
 #> 
@@ -180,7 +180,7 @@ am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = out, copy_to =
 #> • Card: /home/runner/work/_temp/Library/AudiomothR/extdata/example/card
 #> (copied)
 #> • Copy of the card (used from now on):
-#> /tmp/RtmpSsUAB3/file22455d4fd888/recordings/20261007-20261015
+#> /tmp/RtmpkCYUsE/file221c6e0c58c/recordings/20261007-20261015
 #> • Site of this card: AudioMoth FACADE0012345678 (41, -3; ±698 m; source:
 #> argument)
 #> • Map: <https://www.openstreetmap.org/?mlat=41&mlon=-3#map=15/41/-3>
@@ -189,7 +189,7 @@ am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = out, copy_to =
 #> • 10 with problems: duration < 3 s
 #> • Battery: 4.9 V → 4.5 V
 #> • Temperature: 11.7 to 34.4 °C
-#> • Results in: /tmp/RtmpSsUAB3/file22455d4fd888
+#> • Results in: /tmp/RtmpkCYUsE/file221c6e0c58c
 am$folder   # the copy: <output>/recordings/20261007-20261015
-#> [1] "/tmp/RtmpSsUAB3/file22455d4fd888/recordings/20261007-20261015"
+#> [1] "/tmp/RtmpkCYUsE/file221c6e0c58c/recordings/20261007-20261015"
 ```

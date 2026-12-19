@@ -32,9 +32,15 @@
   checks that the detections of the example card are those of the
   package.
 
-### Review of Julia Guerra Carande
+### Authors
 
-Changes after the review of Julia Guerra Carande (rOpenSci reviewer
+- Names of the authors as they want them cited: Patricia de la
+  Fuente-Gamero, Julia Guerra-Carande and Alicia Olivares-Gil (also in
+  CITATION.cff, and so in Zenodo).
+
+### Review of Julia Guerra-Carande
+
+Changes after the review of Julia Guerra-Carande (rOpenSci reviewer
 template).
 
 - [`read_audiomoth()`](https://ajcanepa.github.io/AudiomothR/reference/read_audiomoth.md)

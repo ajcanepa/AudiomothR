@@ -254,12 +254,12 @@ am <- read_audiomoth(
   output = output,                       # results folder of this box
   copy_to = TRUE                         # copy the card to the disk and work on the copy
 )
-#> ℹ /tmp/RtmpdSh3OU/AudiomothR_results/box_01 is in the temporary folder of R: it
+#> ℹ /tmp/RtmplCNtfN/AudiomothR_results/box_01 is in the temporary folder of R: it
 #>   is deleted when R closes.
 #>   For your own recordings give a folder of your own, e.g. `output =
 #>   "~/AudiomothR_results/box_01"`.
 #> Copying the card to
-#> /tmp/RtmpdSh3OU/AudiomothR_results/box_01/recordings/20261007-20261015: 17
+#> /tmp/RtmplCNtfN/AudiomothR_results/box_01/recordings/20261007-20261015: 17
 #> files (4 MB).
 #> ✔ Card copied (17 files): the analysis uses the copy, and the card can be
 #>   formatted once you have checked it.
@@ -271,7 +271,7 @@ am <- read_audiomoth(
 #> (copied)
 #> 
 #> • Copy of the card (used from now on):
-#> /tmp/RtmpdSh3OU/AudiomothR_results/box_01/recordings/20261007-20261015
+#> /tmp/RtmplCNtfN/AudiomothR_results/box_01/recordings/20261007-20261015
 #> 
 #> • Site of this card: Fictitious example site (41, -3; ±698 m; source: argument)
 #> 
@@ -287,7 +287,7 @@ am <- read_audiomoth(
 #> 
 #> • Temperature: 11.7 to 34.4 °C
 #> 
-#> • Results in: /tmp/RtmpdSh3OU/AudiomothR_results/box_01
+#> • Results in: /tmp/RtmplCNtfN/AudiomothR_results/box_01
 ```
 
 > **This vignette saves everything in the temporary folder of R**
@@ -338,7 +338,7 @@ names(am)
 #>  [1] "folder"      "card_folder" "config"      "location"    "site"       
 #>  [6] "deployment"  "time_zone"   "output"      "recordings"  "deployments"
 am$folder          # the copy of the card, used from now on
-#> [1] "/tmp/RtmpdSh3OU/AudiomothR_results/box_01/recordings/20261007-20261015"
+#> [1] "/tmp/RtmplCNtfN/AudiomothR_results/box_01/recordings/20261007-20261015"
 am$card_folder     # the original card
 #> [1] "/home/runner/work/_temp/Library/AudiomothR/extdata/example/card"
 ```
@@ -658,10 +658,10 @@ uses the same choice and creates the files:
 ``` r
 
 examples <- extract_examples(am, species, min_confidence = 0.5, margin_s = 0.5)
-#> Creating examples ■■■■■■■■■■■■■■■■                  50% | ETA:  3s
+#> Creating examples ■■■■■■■■■■■■■■■■                  50% | ETA:  2s
 #> Creating examples ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> ✔ 2 examples of 2 species in
-#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/examples.
+#>   /tmp/RtmplCNtfN/AudiomothR_results/box_01/examples.
 basename(c(examples$wav, examples$png, examples$mp4))
 #> [1] "Cettia_cetti_01_conf82_20261007_091547.wav"           
 #> [2] "Troglodytes_troglodytes_01_conf63_20261007_100504.wav"
@@ -699,7 +699,7 @@ of the card, with
 wav <- am$recordings$path[am$recordings$valid][1]
 png <- spectrogram_image(wav, file.path(tempdir(), "my_spectrogram.png"),
                          title = "My first spectrogram", max_freq = 10000)
-#> ✔ Spectrogram in /tmp/RtmpdSh3OU/my_spectrogram.png.
+#> ✔ Spectrogram in /tmp/RtmplCNtfN/my_spectrogram.png.
 file.exists(png)
 #> [1] TRUE
 ```
@@ -719,7 +719,7 @@ checked by ear on a web page:
 
 page <- create_validation(am, min_confidence = 0.5, open = FALSE)
 #> ✔ Validation page with 3 records in
-#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.html.
+#>   /tmp/RtmplCNtfN/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.html.
 #> ℹ Listen and decide, press Download decisions (CSV) and run
 #>   `export_observation(am)`: the decisions are applied automatically.
 ```
@@ -788,7 +788,7 @@ found):
 
 read_validation(am)[, c("date", "scientific_name", "decision", "new_name")]
 #> ℹ Decisions read from
-#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv.
+#>   /tmp/RtmplCNtfN/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv.
 #>         date         scientific_name decision       new_name
 #> 1 2026-10-07 Troglodytes troglodytes    valid           <NA>
 #> 2 2026-10-07       Motacilla cinerea     <NA> Motacilla alba
@@ -806,10 +806,10 @@ taken.
 
 obs <- export_observation(am)
 #> ℹ Validation applied
-#>   (/tmp/RtmpdSh3OU/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv):
+#>   (/tmp/RtmplCNtfN/AudiomothR_results/box_01/validation/AudioMoth_FACADE0012345678_validation.csv):
 #>   1 valid, 0 not valid, 1 relabelled.
 #> ✔ 2 records (2 species) for Observation.org in
-#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
+#>   /tmp/RtmplCNtfN/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
 #> ℹ Criteria: confidence ≥ 0.8, ≥ 2 detections per species and day; records
 #>   validated by ear always included.
 obs[, c("date", "time", "scientific name", "is certain", "notes")]
@@ -835,7 +835,7 @@ The criteria can be changed, e.g. for this card:
 obs <- export_observation(am, min_confidence = 0.5, min_detections = 1, validation = FALSE,
                           overwrite = TRUE)
 #> ✔ 3 records (3 species) for Observation.org in
-#>   /tmp/RtmpdSh3OU/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
+#>   /tmp/RtmplCNtfN/AudiomothR_results/box_01/AudioMoth_FACADE0012345678_observation.csv.
 #> ℹ Criteria: confidence ≥ 0.5, ≥ 1 detection per species and day.
 obs[, c("date", "time", "scientific name", "is certain")]
 #>         date  time         scientific name is certain
@@ -1020,10 +1020,10 @@ when you use them, the IOC World Bird List and GBIF:
 citation("AudiomothR")
 #> To cite package 'AudiomothR' in publications use:
 #> 
-#>   Canepa-Oneto A, de la Fuente Gamero P, Barbero-Aparicio J, Guerra
-#>   Carande J, Fernández-Ruiz C, Olivares Gil A, Marticorena-Sánchez R
-#>   (2026). _AudiomothR: Acoustic Processing of AudioMoth Recordings with
-#>   BirdNET_. doi:10.5281/zenodo.23646408
+#>   Canepa-Oneto A, de la Fuente-Gamero P, Barbero-Aparicio JA,
+#>   Guerra-Carande J, Fernández-Ruiz C, Olivares-Gil A,
+#>   Marticorena-Sánchez R (2026). _AudiomothR: Acoustic Processing of
+#>   AudioMoth Recordings with BirdNET_. doi:10.5281/zenodo.23646408
 #>   <https://doi.org/10.5281/zenodo.23646408>. R package version 0.4.1,
 #>   <https://github.com/ajcanepa/AudiomothR>.
 #> 
@@ -1031,7 +1031,7 @@ citation("AudiomothR")
 #> 
 #>   @Manual{,
 #>     title = {{AudiomothR}: Acoustic Processing of {AudioMoth} Recordings with {BirdNET}},
-#>     author = {Antonio Canepa-Oneto and Patricia {de la Fuente Gamero} and José Antonio Barbero-Aparicio and Julia Paula {Guerra Carande} and Claudia Fernández-Ruiz and Alicia {Olivares Gil} and Raúl Marticorena-Sánchez},
+#>     author = {Antonio Canepa-Oneto and Patricia {de la Fuente-Gamero} and José Antonio Barbero-Aparicio and Julia Guerra-Carande and Claudia Fernández-Ruiz and Alicia Olivares-Gil and Raúl Marticorena-Sánchez},
 #>     year = {2026},
 #>     note = {R package version 0.4.1},
 #>     doi = {10.5281/zenodo.23646408},
