@@ -26,9 +26,15 @@
   runs with the development version of birdnetR from GitHub, and checks
   that the detections of the example card are those of the package.
 
-## Review of Julia Guerra Carande
+## Authors
 
-Changes after the review of Julia Guerra Carande (rOpenSci reviewer template).
+* Names of the authors as they want them cited: Patricia de la Fuente-Gamero,
+  Julia Guerra-Carande and Alicia Olivares-Gil (also in CITATION.cff,
+  and so in Zenodo).
+
+## Review of Julia Guerra-Carande
+
+Changes after the review of Julia Guerra-Carande (rOpenSci reviewer template).
 
 * `read_audiomoth()` notes, once per session, when the results folder is in
   the temporary folder of R (`tempdir()`, as in the examples and the

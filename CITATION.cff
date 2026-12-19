@@ -21,15 +21,15 @@ authors:
     orcid: "https://orcid.org/0000-0002-0608-2743"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
   - given-names: Patricia
-    family-names: de la Fuente Gamero
+    family-names: de la Fuente-Gamero
     orcid: "https://orcid.org/0000-0002-6048-1534"
     affiliation: "International Research Center in Critical Raw Materials for Advanced Industrial Technologies (ICCRAM), Universidad de Burgos"
   - given-names: José Antonio
     family-names: Barbero-Aparicio
     orcid: "https://orcid.org/0000-0002-3269-0806"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
-  - given-names: Julia Paula
-    family-names: Guerra Carande
+  - given-names: Julia
+    family-names: Guerra-Carande
     orcid: "https://orcid.org/0000-0002-7398-3402"
     affiliation: "Departamento de Anatomía, Biología Celular y Zoología, Universidad de Extremadura"
   - given-names: Claudia
@@ -37,7 +37,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-6450-3605"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
   - given-names: Alicia
-    family-names: Olivares Gil
+    family-names: Olivares-Gil
     orcid: "https://orcid.org/0000-0002-3378-197X"
     affiliation: "Departamento de Ingeniería Informática, Universidad de Burgos"
   - given-names: Raúl

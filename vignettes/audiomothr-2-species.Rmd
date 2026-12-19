@@ -3,11 +3,11 @@ title: "2. Which species BirdNET looks for"
 subtitle: "AudiomothR version `r packageVersion('AudiomothR')`"
 author:
   - Antonio Canepa-Oneto
-  - Patricia de la Fuente Gamero
+  - Patricia de la Fuente-Gamero
   - José Antonio Barbero-Aparicio
-  - Julia Paula Guerra Carande
+  - Julia Guerra-Carande
   - Claudia Fernández-Ruiz
-  - Alicia Olivares Gil
+  - Alicia Olivares-Gil
   - Raúl Marticorena-Sánchez
 date: "`r format(Sys.Date(), '%Y-%m-%d')`"
 abstract: |
