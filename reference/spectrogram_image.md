@@ -60,5 +60,5 @@ t <- seq(0, 2, length.out = 2 * 48000)
 tuneR::writeWave(tuneR::Wave(round(8000 * sin(2 * pi * (2000 + 1000 * t) * t)),
                              samp.rate = 48000, bit = 16), wav)
 spectrogram_image(wav, tempfile(fileext = ".png"), title = "Chirp")
-#> ✔ Spectrogram in /tmp/RtmpkCYUsE/file221c448ebea2.png.
+#> ✔ Spectrogram in /tmp/RtmpToAZ0H/file2298129fe761.png.
 ```

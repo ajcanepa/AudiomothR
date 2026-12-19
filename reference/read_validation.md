@@ -55,7 +55,7 @@ am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
 #> • 10 with problems: duration < 3 s
 #> • Battery: 4.9 V → 4.5 V
 #> • Temperature: 11.7 to 34.4 °C
-#> • Results in: /tmp/RtmpkCYUsE/file221c4f8f03c7
+#> • Results in: /tmp/RtmpToAZ0H/file2298664b844f
 read_validation(am)   # NULL: nothing validated yet
 #> NULL
 ```

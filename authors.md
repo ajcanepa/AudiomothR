@@ -26,7 +26,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/ajcanepa/AudiomothR/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/ajcanepa/AudiomothR/blob/v0.4.1/inst/CITATION)
 
 Canepa-Oneto A, de la Fuente-Gamero P, Barbero-Aparicio JA,
 Guerra-Carande J, Fernández-Ruiz C, Olivares-Gil A, Marticorena-Sánchez

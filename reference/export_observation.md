@@ -148,12 +148,12 @@ am <- read_audiomoth(card, coordinates = "41.00, -3.00", output = tempfile())
 #> • 10 with problems: duration < 3 s
 #> • Battery: 4.9 V → 4.5 V
 #> • Temperature: 11.7 to 34.4 °C
-#> • Results in: /tmp/RtmpkCYUsE/file221c77ef17b2
+#> • Results in: /tmp/RtmpToAZ0H/file229868c98cd
 am$detections <- read_detections(system.file("extdata", "example",
   "birdnet_detections.csv", package = "AudiomothR"))
 obs <- export_observation(am, min_confidence = 0.5, min_detections = 1)
 #> ✔ 3 records (3 species) for Observation.org in
-#>   /tmp/RtmpkCYUsE/file221c77ef17b2/AudioMoth_FACADE0012345678_observation.csv.
+#>   /tmp/RtmpToAZ0H/file229868c98cd/AudioMoth_FACADE0012345678_observation.csv.
 #> ℹ Criteria: confidence ≥ 0.5, ≥ 1 detection per species and day.
 obs[, c("date", "time", "scientific name", "is certain")]
 #>         date  time         scientific name is certain
